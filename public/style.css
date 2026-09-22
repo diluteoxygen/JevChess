@@ -1,0 +1,487 @@
+/* ==========================================================================
+   JEV · CHESS — Pure Architectural Monochrome Design System
+   Matches JevPalette, JevMood, JevName, JevTexture
+   Stark White Canvas · JetBrains Mono · Precision Vector Chess
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #ffffff;
+  --fg: #000000;
+  --border: #e2e2e2;
+  --subtle: #888888;
+  --square-light: #ffffff;
+  --square-dark: #ebebeb;
+  --square-selected: #d8d8d8;
+  --square-lastmove: #f0f0f0;
+  --accent-check: #dc2626;
+  --bottom-bg: #fafafa;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   Top Header Controls
+   ========================================================================== */
+
+.top-left-controls {
+  position: fixed;
+  top: 24px;
+  left: 28px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--fg);
+}
+
+.status-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background-color: #f0f0f0;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.status-badge.thinking {
+  background-color: #000000;
+  color: #ffffff;
+  border-color: #000000;
+  animation: pulse 1.5s infinite;
+}
+
+.status-badge.check {
+  background-color: var(--accent-check);
+  color: #ffffff;
+  border-color: var(--accent-check);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.top-right-controls {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ctrl-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 5px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.ctrl-btn:hover {
+  background-color: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Center Stage & Chessboard
+   ========================================================================== */
+
+.center-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 54px; /* Space for bottom strip */
+}
+
+.board-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Captured Pieces Strips */
+.captured-strip {
+  width: min(520px, 80vmin);
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.captured-pieces {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+
+.captured-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  opacity: 0.85;
+}
+
+.material-advantage {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+/* Chessboard Grid */
+.chess-board {
+  width: min(520px, 80vmin);
+  height: min(520px, 80vmin);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border: 2px solid var(--fg);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+  user-select: none;
+  background-color: var(--square-dark);
+}
+
+/* Individual Square */
+.square {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.square.light {
+  background-color: var(--square-light);
+}
+
+.square.dark {
+  background-color: var(--square-dark);
+}
+
+.square.selected {
+  background-color: var(--square-selected) !important;
+  box-shadow: inset 0 0 0 2px var(--fg);
+}
+
+.square.last-move {
+  background-color: var(--square-lastmove) !important;
+}
+
+.square.in-check {
+  background-color: rgba(220, 38, 38, 0.18) !important;
+  box-shadow: inset 0 0 0 2.5px var(--accent-check);
+}
+
+/* Legal Move Indicators */
+.square.legal-target::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+
+.square.legal-capture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 3.5px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+/* Square Coordinates */
+.coord-rank {
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--subtle);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.coord-file {
+  position: absolute;
+  bottom: 3px;
+  right: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--subtle);
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* Chess Piece Image */
+.piece {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: transform 0.12s ease;
+}
+
+.square:has(.piece.white):hover {
+  cursor: grab;
+}
+
+.square:has(.piece.white):active {
+  cursor: grabbing;
+}
+
+/* ==========================================================================
+   Bottom Telemetry Strip
+   ========================================================================== */
+
+.bottom-strip {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  background: var(--bottom-bg);
+  padding: 0 28px;
+  z-index: 60;
+  gap: 20px;
+}
+
+.strip-section {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.strip-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--subtle);
+  text-transform: uppercase;
+}
+
+.strip-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.strip-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--border);
+}
+
+.thought-section {
+  flex: 1;
+  overflow: hidden;
+}
+
+.strip-thought {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Modals (Pawn Promotion & Game Over)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  transition: opacity 0.2s ease;
+}
+
+.modal-backdrop.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-box {
+  background: var(--bg);
+  border: 2px solid var(--fg);
+  border-radius: 4px;
+  padding: 24px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+  text-align: center;
+}
+
+.modal-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.promotion-options {
+  display: flex;
+  gap: 12px;
+}
+
+.promo-btn {
+  width: 60px;
+  height: 60px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.promo-btn img {
+  width: 75%;
+  height: 75%;
+}
+
+.promo-btn:hover {
+  border-color: var(--fg);
+  background-color: #f5f5f5;
+  transform: scale(1.05);
+}
+
+.gameover-box {
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.gameover-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.gameover-subtitle {
+  font-size: 11px;
+  color: var(--subtle);
+  margin-bottom: 8px;
+}
+
+.btn-primary {
+  background: var(--fg);
+  color: var(--bg);
+  border: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 8px 20px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .top-left-controls {
+    top: 16px;
+    left: 16px;
+    gap: 10px;
+  }
+
+  .top-right-controls {
+    top: 16px;
+    right: 16px;
+  }
+
+  .bottom-strip {
+    height: auto;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .strip-divider {
+    display: none;
+  }
+
+  .thought-section {
+    width: 100%;
+  }
+
+  .strip-thought {
+    white-space: normal;
+  }
+}

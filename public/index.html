@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TypeSafe JEV · Chess</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Top-Left Brand & Game State -->
+    <header class="top-left-controls">
+      <div class="brand-title">JEV·CHESS</div>
+      <div id="status-badge" class="status-badge">WHITE TO MOVE</div>
+    </header>
+
+    <!-- Top-Right Controls -->
+    <div class="top-right-controls">
+      <button id="btn-undo" class="ctrl-btn" type="button" title="Undo last move">UNDO</button>
+      <button id="btn-new" class="ctrl-btn" type="button" title="Start a new game">NEW GAME</button>
+    </div>
+
+    <!-- Center Stage: The Chess Set -->
+    <main class="center-stage">
+      <div class="board-container">
+        <!-- Top Captured Strip (Jev's pieces captured by White) -->
+        <div class="captured-strip" id="captured-top">
+          <div class="captured-pieces" id="captured-black"></div>
+          <div class="material-advantage" id="adv-white"></div>
+        </div>
+
+        <!-- The 8x8 Chess Board -->
+        <div id="chess-board" class="chess-board" role="grid" aria-label="Chess Board"></div>
+
+        <!-- Bottom Captured Strip (White's pieces captured by Jev) -->
+        <div class="captured-strip" id="captured-bottom">
+          <div class="captured-pieces" id="captured-white"></div>
+          <div class="material-advantage" id="adv-black"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom JEV Telemetry Strip -->
+    <footer class="bottom-strip" id="bottom-strip">
+      <div class="strip-section">
+        <span class="strip-label">EVAL</span>
+        <span id="val-eval" class="strip-value">0.00</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-section">
+        <span class="strip-label">CONFIDENCE</span>
+        <span id="val-conf" class="strip-value">--</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-section">
+        <span class="strip-label">THEME</span>
+        <span id="val-theme" class="strip-value">--</span>
+      </div>
+      <div class="strip-divider"></div>
+      <div class="strip-section thought-section">
+        <span class="strip-label">JEV</span>
+        <span id="val-thought" class="strip-thought">Waiting for White's opening move...</span>
+      </div>
+    </footer>
+
+    <!-- Pawn Promotion Modal -->
+    <div id="promotion-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Choose promotion piece">
+      <div class="modal-box promotion-box">
+        <div class="modal-title">PROMOTE PAWN</div>
+        <div class="promotion-options">
+          <button class="promo-btn" data-piece="q" title="Queen">
+            <img src="pieces/wQ.svg" alt="Queen" />
+          </button>
+          <button class="promo-btn" data-piece="r" title="Rook">
+            <img src="pieces/wR.svg" alt="Rook" />
+          </button>
+          <button class="promo-btn" data-piece="b" title="Bishop">
+            <img src="pieces/wB.svg" alt="Bishop" />
+          </button>
+          <button class="promo-btn" data-piece="n" title="Knight">
+            <img src="pieces/wN.svg" alt="Knight" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Game Over">
+      <div class="modal-box gameover-box">
+        <div id="gameover-title" class="gameover-title">CHECKMATE</div>
+        <div id="gameover-subtitle" class="gameover-subtitle">White wins by checkmate</div>
+        <button id="btn-play-again" class="btn-primary" type="button">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

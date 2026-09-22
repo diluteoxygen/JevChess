@@ -1,0 +1,14 @@
+{
+  "name": "jev-chess",
+  "version": "1.0.0",
+  "description": "Monochrome architectural chess against TypeSafe JEV System One",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["typesafe", "jev", "chess", "ai", "monochrome"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chess.js": "^1.4.0"
+  }
+}
