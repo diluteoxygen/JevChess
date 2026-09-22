@@ -1,0 +1,70 @@
+{
+  "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -": [
+    { "lan": "e2e4", "weight": 50, "name": "King's Pawn Opening (1. e4)" },
+    { "lan": "d2d4", "weight": 35, "name": "Queen's Pawn Opening (1. d4)" },
+    { "lan": "c2c4", "weight": 10, "name": "English Opening (1. c4)" },
+    { "lan": "g1f3", "weight": 5, "name": "Reti Opening (1. Nf3)" }
+  ],
+  "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq -": [
+    { "lan": "e7e5", "weight": 40, "name": "Open Game (1... e5)" },
+    { "lan": "c7c5", "weight": 35, "name": "Sicilian Defense (1... c5)" },
+    { "lan": "e7e6", "weight": 12, "name": "French Defense (1... e6)" },
+    { "lan": "c7c6", "weight": 8, "name": "Caro-Kann Defense (1... c6)" },
+    { "lan": "d7d5", "weight": 5, "name": "Scandinavian Defense (1... d5)" }
+  ],
+  "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq -": [
+    { "lan": "g8f6", "weight": 50, "name": "Indian Defense (1... Nf6)" },
+    { "lan": "d7d5", "weight": 40, "name": "Closed Game (1... d5)" },
+    { "lan": "e7e6", "weight": 6, "name": "Horwitz Defense (1... e6)" },
+    { "lan": "c7c5", "weight": 4, "name": "Old Benoni (1... c5)" }
+  ],
+  "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": [
+    { "lan": "g1f3", "weight": 70, "name": "King's Knight Opening (2. Nf3)" },
+    { "lan": "f1c4", "weight": 15, "name": "Bishop's Opening (2. Bc4)" },
+    { "lan": "b1c3", "weight": 15, "name": "Vienna Game (2. Nc3)" }
+  ],
+  "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": [
+    { "lan": "b8c6", "weight": 75, "name": "Open Game: Main Line (2... Nc6)" },
+    { "lan": "g8f6", "weight": 20, "name": "Petrov's Defense (2... Nf6)" },
+    { "lan": "d7d6", "weight": 5, "name": "Philidor Defense (2... d6)" }
+  ],
+  "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq -": [
+    { "lan": "f1b5", "weight": 50, "name": "Ruy Lopez / Spanish Opening (3. Bb5)" },
+    { "lan": "f1c4", "weight": 40, "name": "Italian Game (3. Bc4)" },
+    { "lan": "d2d4", "weight": 10, "name": "Scotch Game (3. d4)" }
+  ],
+  "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": [
+    { "lan": "f8c5", "weight": 55, "name": "Giuoco Piano (3... Bc5)" },
+    { "lan": "g8f6", "weight": 45, "name": "Two Knights Defense (3... Nf6)" }
+  ],
+  "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq -": [
+    { "lan": "a7a6", "weight": 75, "name": "Ruy Lopez: Morphy Defense (3... a6)" },
+    { "lan": "g8f6", "weight": 20, "name": "Ruy Lopez: Berlin Defense (3... Nf6)" },
+    { "lan": "f8c5", "weight": 5, "name": "Ruy Lopez: Classical Defense (3... Bc5)" }
+  ],
+  "rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq -": [
+    { "lan": "g1f3", "weight": 75, "name": "Sicilian Defense: Open (2. Nf3)" },
+    { "lan": "b1c3", "weight": 15, "name": "Sicilian Defense: Closed (2. Nc3)" },
+    { "lan": "c2c3", "weight": 10, "name": "Sicilian Defense: Alapin (2. c3)" }
+  ],
+  "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq -": [
+    { "lan": "d7d6", "weight": 50, "name": "Sicilian: Modern (2... d6)" },
+    { "lan": "b8c6", "weight": 35, "name": "Sicilian: Old Line (2... Nc6)" },
+    { "lan": "e7e6", "weight": 15, "name": "Sicilian: French Variation (2... e6)" }
+  ],
+  "rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -": [
+    { "lan": "c2c4", "weight": 70, "name": "Indian Defense: Main Line (2. c4)" },
+    { "lan": "g1f3", "weight": 25, "name": "Indian Defense: Knights Line (2. Nf3)" },
+    { "lan": "c1g5", "weight": 5, "name": "Trompowsky Attack (2. Bg5)" }
+  ],
+  "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq -": [
+    { "lan": "c2c4", "weight": 70, "name": "Queen's Gambit (2. c4)" },
+    { "lan": "g1f3", "weight": 20, "name": "Queen's Pawn Game (2. Nf3)" },
+    { "lan": "c1f4", "weight": 10, "name": "London System (2. Bf4)" }
+  ],
+  "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq -": [
+    { "lan": "e7e6", "weight": 55, "name": "Queen's Gambit Declined (2... e6)" },
+    { "lan": "c7c6", "weight": 35, "name": "Slav Defense (2... c6)" },
+    { "lan": "d5c4", "weight": 10, "name": "Queen's Gambit Accepted (2... dxc4)" }
+  ]
+}

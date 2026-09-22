@@ -17,28 +17,42 @@
       <div id="status-badge" class="status-badge">WHITE TO MOVE</div>
     </header>
 
-    <!-- Top-Right Controls -->
+    <!-- Top-Right Controls: Side Selector & New Game -->
     <div class="top-right-controls">
-      <button id="btn-undo" class="ctrl-btn" type="button" title="Undo last move">UNDO</button>
+      <div class="side-selector" role="group" aria-label="Select Player Color">
+        <button id="btn-side-w" class="side-btn active" type="button" data-side="w">WHITE</button>
+        <button id="btn-side-b" class="side-btn" type="button" data-side="b">BLACK</button>
+      </div>
       <button id="btn-new" class="ctrl-btn" type="button" title="Start a new game">NEW GAME</button>
     </div>
 
     <!-- Center Stage: The Chess Set -->
     <main class="center-stage">
       <div class="board-container">
-        <!-- Top Captured Strip (Jev's pieces captured by White) -->
+        <!-- Top Captured Strip -->
         <div class="captured-strip" id="captured-top">
-          <div class="captured-pieces" id="captured-black"></div>
-          <div class="material-advantage" id="adv-white"></div>
+          <div class="captured-pieces" id="captured-top-pieces"></div>
+          <div class="material-advantage" id="adv-top"></div>
         </div>
 
-        <!-- The 8x8 Chess Board -->
-        <div id="chess-board" class="chess-board" role="grid" aria-label="Chess Board"></div>
+        <!-- The 8x8 Chess Board with Vector Annotation Overlay -->
+        <div class="board-wrapper">
+          <div id="chess-board" class="chess-board" role="grid" aria-label="Chess Board"></div>
+          <svg id="board-annotations" class="board-annotations" aria-hidden="true">
+            <defs>
+              <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                <polygon points="0 0, 6 3, 0 6" fill="rgba(0, 0, 0, 0.65)" />
+              </marker>
+            </defs>
+            <g id="annot-squares"></g>
+            <g id="annot-arrows"></g>
+          </svg>
+        </div>
 
-        <!-- Bottom Captured Strip (White's pieces captured by Jev) -->
+        <!-- Bottom Captured Strip -->
         <div class="captured-strip" id="captured-bottom">
-          <div class="captured-pieces" id="captured-white"></div>
-          <div class="material-advantage" id="adv-black"></div>
+          <div class="captured-pieces" id="captured-bottom-pieces"></div>
+          <div class="material-advantage" id="adv-bottom"></div>
         </div>
       </div>
     </main>
@@ -62,26 +76,31 @@
       <div class="strip-divider"></div>
       <div class="strip-section thought-section">
         <span class="strip-label">JEV</span>
-        <span id="val-thought" class="strip-thought">Waiting for White's opening move...</span>
+        <span id="val-thought" class="strip-thought">Waiting for opening move...</span>
       </div>
     </footer>
+
+    <!-- Floating Drag Ghost for 60fps Hardware-Accelerated Drag & Drop -->
+    <div id="drag-ghost" class="drag-ghost hidden" aria-hidden="true">
+      <img id="drag-ghost-img" src="" alt="" />
+    </div>
 
     <!-- Pawn Promotion Modal -->
     <div id="promotion-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Choose promotion piece">
       <div class="modal-box promotion-box">
         <div class="modal-title">PROMOTE PAWN</div>
-        <div class="promotion-options">
+        <div class="promotion-options" id="promotion-options">
           <button class="promo-btn" data-piece="q" title="Queen">
-            <img src="pieces/wQ.svg" alt="Queen" />
+            <img id="promo-img-q" src="pieces/wQ.svg" alt="Queen" />
           </button>
           <button class="promo-btn" data-piece="r" title="Rook">
-            <img src="pieces/wR.svg" alt="Rook" />
+            <img id="promo-img-r" src="pieces/wR.svg" alt="Rook" />
           </button>
           <button class="promo-btn" data-piece="b" title="Bishop">
-            <img src="pieces/wB.svg" alt="Bishop" />
+            <img id="promo-img-b" src="pieces/wB.svg" alt="Bishop" />
           </button>
           <button class="promo-btn" data-piece="n" title="Knight">
-            <img src="pieces/wN.svg" alt="Knight" />
+            <img id="promo-img-n" src="pieces/wN.svg" alt="Knight" />
           </button>
         </div>
       </div>
