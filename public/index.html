@@ -17,12 +17,8 @@
       <div id="status-badge" class="status-badge">WHITE TO MOVE</div>
     </header>
 
-    <!-- Top-Right Controls: Side Selector & New Game -->
+    <!-- Top-Right Controls -->
     <div class="top-right-controls">
-      <div class="side-selector" role="group" aria-label="Select Player Color">
-        <button id="btn-side-w" class="side-btn active" type="button" data-side="w">WHITE</button>
-        <button id="btn-side-b" class="side-btn" type="button" data-side="b">BLACK</button>
-      </div>
       <button id="btn-new" class="ctrl-btn" type="button" title="Start a new game">NEW GAME</button>
     </div>
 
@@ -83,6 +79,29 @@
     <!-- Floating Drag Ghost for 60fps Hardware-Accelerated Drag & Drop -->
     <div id="drag-ghost" class="drag-ghost hidden" aria-hidden="true">
       <img id="drag-ghost-img" src="" alt="" />
+    </div>
+
+    <!-- Choose Side Modal on Game Start -->
+    <div id="start-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Choose side">
+      <div class="modal-box start-box">
+        <div class="modal-title">CHOOSE YOUR SIDE</div>
+        <div class="side-options">
+          <button class="side-card-btn" id="btn-choose-white" type="button">
+            <div class="side-card-icon">
+              <img src="pieces/wK.svg" alt="White King" />
+            </div>
+            <div class="side-card-name">WHITE</div>
+            <div class="side-card-desc">Move first</div>
+          </button>
+          <button class="side-card-btn" id="btn-choose-black" type="button">
+            <div class="side-card-icon">
+              <img src="pieces/bK.svg" alt="Black King" />
+            </div>
+            <div class="side-card-name">BLACK</div>
+            <div class="side-card-desc">JEV moves first</div>
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- Pawn Promotion Modal -->

@@ -13,8 +13,10 @@ const annotSquaresG = document.getElementById('annot-squares');
 const annotArrowsG = document.getElementById('annot-arrows');
 const statusBadge = document.getElementById('status-badge');
 const btnNew = document.getElementById('btn-new');
-const btnSideW = document.getElementById('btn-side-w');
-const btnSideB = document.getElementById('btn-side-b');
+
+const startModal = document.getElementById('start-modal');
+const btnChooseWhite = document.getElementById('btn-choose-white');
+const btnChooseBlack = document.getElementById('btn-choose-black');
 
 const capturedTopPiecesEl = document.getElementById('captured-top-pieces');
 const capturedBottomPiecesEl = document.getElementById('captured-bottom-pieces');
@@ -921,35 +923,30 @@ function checkAndHandleGameOver() {
 }
 
 // ==========================================================================
-// Side Selection (Play as White / Black) & New Game
+// Start Modal Color Selection (White / Black) & New Game
 // ==========================================================================
 
-btnSideW.addEventListener('click', () => {
-  if (playerColor === 'w') return;
-  playerColor = 'w';
-  btnSideW.classList.add('active');
-  btnSideB.classList.remove('active');
-  startNewGame();
+btnChooseWhite.addEventListener('click', () => {
+  startModal.classList.add('hidden');
+  startNewGame('w');
 });
 
-btnSideB.addEventListener('click', () => {
-  if (playerColor === 'b') return;
-  playerColor = 'b';
-  btnSideB.classList.add('active');
-  btnSideW.classList.remove('active');
-  startNewGame();
+btnChooseBlack.addEventListener('click', () => {
+  startModal.classList.add('hidden');
+  startNewGame('b');
 });
 
 btnNew.addEventListener('click', () => {
-  startNewGame();
+  startModal.classList.remove('hidden');
 });
 
 btnPlayAgain.addEventListener('click', () => {
   gameoverModal.classList.add('hidden');
-  startNewGame();
+  startModal.classList.remove('hidden');
 });
 
-function startNewGame() {
+function startNewGame(chosenColor = 'w') {
+  playerColor = chosenColor;
   chess = new Chess();
   selectedSquare = null;
   legalMovesForSelected = [];
@@ -974,5 +971,5 @@ function startNewGame() {
   }
 }
 
-// Initial Board Render
+// Initial Board Render (Start Modal is shown by default on page load)
 renderBoard();
